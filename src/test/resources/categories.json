@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Ignored / Skipped Tests",
+    "matchedStatuses": ["skipped"]
+  },
+  {
+    "name": "Assertion Failures",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*AssertionError.*"
+  },
+  {
+    "name": "Element Not Found / Locator Issues",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*NoSuchElementException.*|.*TimeoutException.*"
+  },
+  {
+    "name": "Environment / Connection Errors",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*ERR_CONNECTION_REFUSED.*|.*WebDriverException.*"
+  }
+]
+

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="HostelHub Positive Automation Suite" verbose="1" parallel="false">
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="com.hostelhub.automation.listeners.AllureTestListener"/>
+    </listeners>
+
+    <test name="Public Discovery Positive Tests">
+        <classes>
+            <class name="com.hostelhub.automation.tests.PublicDiscoveryTest"/>
+        </classes>
+    </test>
+
+    <test name="Registration Positive Tests">
+        <classes>
+            <class name="com.hostelhub.automation.tests.StudentRegistrationPositiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Authentication Positive Tests">
+        <classes>
+            <class name="com.hostelhub.automation.tests.AuthenticationPositiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Student Portal Positive Tests">
+        <classes>
+            <class name="com.hostelhub.automation.tests.StudentJourneyPositiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Owner Portal Positive Tests">
+        <classes>
+            <class name="com.hostelhub.automation.tests.OwnerWorkflowPositiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Super Admin Portal Positive Tests">
+        <classes>
+            <class name="com.hostelhub.automation.tests.SuperAdminPortalPositiveTest"/>
+        </classes>
+    </test>
+</suite>
+

@@ -1,7 +1,8 @@
 
 pipeline {
-    agent any
-
+    agent {
+        label 'windows-visible'
+    }
     stages {
 
         stage('Welcome') {

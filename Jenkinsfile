@@ -26,7 +26,13 @@ pipeline {
 
     post {
         always {
-            bat 'mvn allure:report'
+            script {
+                try {
+                    bat 'mvn allure:report'
+                } catch (err) {
+                    echo "Allure report generation failed: ${err.message}"
+                }
+            }
             archiveArtifacts(
                 artifacts: 'target/allure-results/**,target/allure-report/**',
                 allowEmptyArchive: true

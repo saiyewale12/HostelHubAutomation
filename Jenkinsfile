@@ -1,4 +1,3 @@
-
 pipeline {
     agent {
         label 'windows-visible'
@@ -20,16 +19,18 @@ pipeline {
 
         stage('HostelHub Automation') {
             steps {
-                bat '''
-                    cd /d "D:\\Development\\hostelhub_Automation"
-                    mvn clean test
-                '''
+                bat 'mvn clean test'
             }
         }
     }
 
     post {
         always {
+            bat 'mvn allure:report'
+            archiveArtifacts(
+                artifacts: 'target/allure-results/**,target/allure-report/**',
+                allowEmptyArchive: true
+            )
             echo 'Pipeline execution completed.'
         }
 

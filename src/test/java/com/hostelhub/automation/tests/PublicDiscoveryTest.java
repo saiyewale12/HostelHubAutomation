@@ -35,6 +35,9 @@ public class PublicDiscoveryTest extends BaseTest {
         Assert.assertTrue(homePage.isLoaded(), "Home page core sections should be visible");
         Assert.assertTrue(navbar().isSignInVisible(), "Sign in link should be visible for guests");
         Assert.assertFalse(homePage.getHeroHeadingText().isBlank(), "Hero heading text should not be blank");
+        // TEMPORARY: intentional failure to verify failure screenshot capture in Jenkins/Allure
+        Assert.assertEquals(homePage.getHeroHeadingText(), "INTENTIONAL_FAILURE_FOR_SCREENSHOT_TEST",
+                "Intentional failure to test screenshot capture on failed test case");
     }
 
     @Test(groups = {"smoke", "positive", "public"}, description = "Verify top navigation links route to all public pages")
